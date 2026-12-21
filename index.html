@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructivo Host GitHub</title>
+<meta name="claude:search" content="Instructivo paso a paso para pasar del flujo de trabajo en host (mainframe) a GitHub. Explica cómo clonar un repositorio, crear una rama, subir cambios y abrir pull requests hacia QA, ST y master (producción). Incluye la definición CICS en un archivo .PGM.yml a partir de CEDA V PROG, la revisión de cilindros y tracks en PROCLIBs y JCL, y una chuleta de comandos Git con botón de copiar. Página verde bosque con tarjetas animadas y firma del autor en el pie.">
+<meta name="author" content="Oscar Cubillos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <span class="tag">Nuevo flujo de trabajo · Host + GitHub</span>
+    <h1>Del host a GitHub: así se sube un cambio a producción</h1>
+    <p class="lead">Todo cambio sale de tu propia rama y pasa por tres pull requests: QA, ST y master. Master es producción, y el PR a master no se aprueba hasta que el Jira del cambio está completo.</p>
+    <ol class="flow">
+      <li style="--i:0"><i>1</i><b>Clonar</b><span>Copias el repo a tu PC</span></li>
+      <li style="--i:1"><i>2</i><b>Rama</b><span>Creas tu rama desde master</span></li>
+      <li style="--i:2"><i>3</i><b>Cambios</b><span>COBOL, CSD .PGM.yml, JCL, PROCs</span></li>
+      <li style="--i:3"><i>4</i><b>Push</b><span>Subes tu rama a GitHub</span></li>
+      <li style="--i:4" class="env"><i>5</i><b>PR a QA</b><span>Pruebas en QA</span></li>
+      <li style="--i:5" class="env"><i>6</i><b>PR a ST</b><span>Pruebas en ST</span></li>
+      <li style="--i:6" class="prod"><i>7</i><b>PR a master</b><span>Producción. Esperar a que se llene el Jira</span></li>
+    </ol>
+  </div>
+</header>
+
+<nav aria-label="Secciones">
+  <div class="scroll">
+    <a href="#antes">Antes</a>
+    <a href="#clonar">1. Clonar</a>
+    <a href="#rama">2. Rama</a>
+    <a href="#subir">3. Subir cambios</a>
+    <a href="#cics">4. CICS (.PGM.yml)</a>
+    <a href="#jcl">5. PROCLIB y JCL</a>
+    <a href="#flujo">6. Flujo de PRs</a>
+    <a href="#comandos">7. Comandos</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="band" id="antes">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Antes de empezar (solo una vez)</span>
+      <h2>Prepara tu equipo</h2>
+      <p>Necesitas Git instalado, acceso a la organización en GitHub y tu nombre configurado para que los commits salgan a tu nombre.</p>
+    </div>
+    <div class="reveal">
+      <ul class="check">
+        <li>Instala Git desde <a href="https://git-scm.com/downloads">git-scm.com</a> y comprueba con <code>git --version</code>.</li>
+        <li>Pide acceso al repositorio del equipo en GitHub (permiso de escritura).</li>
+      </ul>
+      <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git config --global user.name "Tu Nombre"
+git config --global user.email "tu.correo@empresa.com"</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="clonar">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Paso 1</span>
+      <h2>Clona el repositorio</h2>
+      <p>Clonar es bajar una copia completa del repo a tu PC. Se hace una sola vez por repositorio; después solo actualizas con <code>git pull</code>.</p>
+      <div class="note"><p>La URL está en GitHub, botón verde <b>Code</b> del repositorio. Cambia <code>MI-ORG/MI-REPO</code> por la del tuyo.</p></div>
+    </div>
+    <div class="reveal">
+      <ol class="steps">
+        <li><i>1</i><div><strong>Abre la terminal en tu carpeta de trabajo</strong><p>Por ejemplo, Documentos.</p></div></li>
+        <li><i>2</i><div><strong>Clona y entra a la carpeta</strong>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git clone https://github.com/MI-ORG/MI-REPO.git
+cd MI-REPO</code></pre></div></div></li>
+        <li><i>3</i><div><strong>Comprueba que estás bien</strong>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git status
+git branch -a   <span class="c"># ves master, qa, st y las ramas remotas</span></code></pre></div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rama">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Paso 2</span>
+      <h2>Crea tu rama desde master</h2>
+      <p>Nunca trabajes directo en <code>master</code>, <code>qa</code> ni <code>st</code>. Cada cambio vive en su propia rama, nombrada con la clave del Jira.</p>
+      <div class="note"><p>Formato sugerido: <code>feature/PROY-123-programax</code>. La clave del Jira en el nombre enlaza la rama con el ticket.</p></div>
+    </div>
+    <div class="reveal">
+      <ol class="steps">
+        <li><i>1</i><div><strong>Actualiza master</strong>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git switch master
+git pull origin master</code></pre></div></div></li>
+        <li><i>2</i><div><strong>Crea tu rama y cámbiate a ella</strong><p><code>git switch -c</code> crea la rama y te deja en ella en un solo paso.</p>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git switch -c feature/PROY-123-programax</code></pre></div></div></li>
+        <li><i>3</i><div><strong>Para moverte entre ramas</strong>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git switch NOMBRE-RAMA</code></pre></div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="subir">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Paso 3</span>
+      <h2>Guarda y sube tus cambios</h2>
+      <p>Haz tus cambios (fuentes, copys, el <code>.PGM.yml</code>, JCL o PROCs), guárdalos en un commit y sube la rama a GitHub.</p>
+      <div class="note warn"><p>Revisa siempre <code>git status</code> antes del commit: sube solo los archivos de tu cambio.</p></div>
+    </div>
+    <div class="reveal">
+      <ol class="steps">
+        <li><i>1</i><div><strong>Mira qué cambió</strong>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git status
+git diff</code></pre></div></div></li>
+        <li><i>2</i><div><strong>Agrega y haz commit</strong>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git add .
+git commit -m "PROY-123: alta de PROGRAMAX en CICS"</code></pre></div></div></li>
+        <li><i>3</i><div><strong>Sube tu rama</strong><p>La primera vez con <code>-u</code>; después basta <code>git push</code>.</p>
+          <div class="code"><div class="t"><span>Terminal</span><button type="button">Copiar</button></div><pre><code>git push -u origin feature/PROY-123-programax</code></pre></div></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cics">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Paso 4 · Negocio CICS</span>
+      <h2>Cada programa CICS lleva su archivo <code>PROGRAMAX.PGM.yml</code></h2>
+      <p>La definición del programa en el CSD ya no se da de alta a mano: va en el repositorio como un archivo YAML. El nombre es el del programa seguido de <code>.PGM.yml</code>; si el programa es <code>PROGRAMAX</code>, el archivo es <code>PROGRAMAX.PGM.yml</code>.</p>
+    </div>
+    <div class="grid" style="margin-top:22px">
+      <div class="reveal">
+        <ol class="steps">
+          <li><i>1</i><div><strong>Busca la definición actual en CICS</strong><p>En una sesión CICS del entorno de referencia, consulta el programa con CEDA en modo vista (no modifica nada):</p>
+            <div class="code"><div class="t"><span>Transacción CICS</span><button type="button">Copiar</button></div><pre><code>CEDA V PROG(PROGRAMAX) G(*)</code></pre></div>
+            <p>Si sale en varios grupos, usa el grupo del entorno que corresponde, p. ej. <code>CEDA V PROG(PROGRAMAX) G(MIGRUPO)</code>.</p></div></li>
+          <li><i>2</i><div><strong>Copia los atributos al YAML</strong><p>Pasa cada valor que muestra la pantalla de CEDA al archivo, con el mismo valor. No inventes atributos que no aparezcan.</p></div></li>
+          <li><i>3</i><div><strong>Súbelo con tu cambio</strong><p>Va en la carpeta de definiciones CSD del repo, en el mismo commit que el programa.</p></div></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <div class="code"><div class="t"><span>PROGRAMAX.PGM.yml · ejemplo</span><button type="button">Copiar</button></div><pre><code><span class="c"># Valores tomados de CEDA V PROG(PROGRAMAX)</span>
+<span class="k">program:</span> PROGRAMAX
+<span class="k">group:</span> MIGRUPO
+<span class="k">description:</span> Consulta de clientes
+<span class="k">language:</span> COBOL
+<span class="k">reload:</span> "NO"
+<span class="k">resident:</span> "NO"
+<span class="k">usage:</span> NORMAL
+<span class="k">uselpacopy:</span> "NO"
+<span class="k">status:</span> ENABLED
+<span class="k">cedf:</span> "YES"
+<span class="k">datalocation:</span> ANY
+<span class="k">execkey:</span> USER
+<span class="k">concurrency:</span> QUASIRENT
+<span class="k">api:</span> CICSAPI
+<span class="k">dynamic:</span> "NO"
+<span class="k">executionset:</span> FULLAPI</code></pre></div>
+        <p style="margin-top:8px;font-size:14px;color:var(--soft)">Ejemplo ilustrativo: si el equipo tiene una plantilla oficial de <code>.PGM.yml</code>, respeta sus claves y su formato.</p>
+      </div>
+    </div>
+    <div class="tbl reveal"><table class="stack">
+      <thead><tr><th>En CEDA ves</th><th>En el YAML</th><th>Qué revisar</th></tr></thead>
+      <tbody>
+        <tr><td><code>PROGram</code></td><td><code>program</code></td><td>Igual al nombre del archivo, máximo 8 caracteres</td></tr>
+        <tr><td><code>Group</code></td><td><code>group</code></td><td>El grupo correcto del entorno</td></tr>
+        <tr><td><code>Language</code></td><td><code>language</code></td><td>COBOL, ASSEMBLER, PLI, C…</td></tr>
+        <tr><td><code>DAtalocation</code> · <code>EXECKey</code></td><td><code>datalocation</code> · <code>execkey</code></td><td>ANY/BELOW y USER/CICS tal cual estén hoy</td></tr>
+        <tr><td><code>COncurrency</code> · <code>Api</code></td><td><code>concurrency</code> · <code>api</code></td><td>Si es THREADSAFE, confirmarlo con el responsable</td></tr>
+        <tr><td><code>Status</code> · <code>CEdf</code></td><td><code>status</code> · <code>cedf</code></td><td>ENABLED / YES o NO</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band alt" id="jcl">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Paso 5 · PROCLIB y JCL</span>
+      <h2>Cuida los cilindros y tracks por entorno</h2>
+      <p>En el <code>SPACE</code> la unidad va normal, <code>CYL</code> o <code>TRK</code>. Lo que cambia es el primario y el secundario: no llevan números fijos, llevan las variables de entorno <code>&amp;E1</code>, <code>&amp;E2</code>, <code>&amp;E3</code> y así sucesivamente.</p>
+      <div class="figs">
+        <div class="fig"><div class="big">CYL · TRK</div><p>La unidad se escribe tal cual</p></div>
+        <div class="fig"><div class="big">&amp;E1 &amp;E2…</div><p>Primario y secundario, siempre en variable</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="code"><div class="t"><span>Formato</span><button type="button">Copiar</button></div><pre><code>SPACE=(CYL,(<span class="k">&amp;PRI</span>,<span class="k">&amp;SEC</span>),RLSE)
+SPACE=(TRK,(<span class="k">&amp;PRI</span>,<span class="k">&amp;SEC</span>),RLSE)</code></pre></div>
+      <div class="code"><div class="t"><span>Así queda en el PROC o JCL</span><button type="button">Copiar</button></div><pre><code>//SALIDA1  DD DSN=...,
+//            DISP=(NEW,CATLG,DELETE),
+//            SPACE=(CYL,(<span class="k">&amp;E1</span>,<span class="k">&amp;E2</span>),RLSE)
+//SALIDA2  DD DSN=...,
+//            DISP=(NEW,CATLG,DELETE),
+//            SPACE=(TRK,(<span class="k">&amp;E3</span>,<span class="k">&amp;E4</span>),RLSE)</code></pre></div>
+      <h3>Antes de subir un PROC o JCL, revisa</h3>
+      <ul class="check">
+        <li>La unidad está escrita normal: <code>CYL</code> o <code>TRK</code>.</li>
+        <li>Primario y secundario usan <code>&amp;E1</code>, <code>&amp;E2</code>, <code>&amp;E3</code>…, nunca números fijos.</li>
+        <li>Las variables siguen el orden: <code>&amp;E1</code>, <code>&amp;E2</code>, <code>&amp;E3</code>, <code>&amp;E4</code>…</li>
+        <li>Se mantiene <code>RLSE</code> para liberar el espacio que no se use.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="flujo">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Paso 6 · Promoción</span>
+      <h2>Tu rama pasa por QA, ST y master con un PR en cada uno</h2>
+      <p>Un pull request (PR) es la solicitud para meter tu rama en otra. Se abre desde la página del repositorio en GitHub, y alguien del equipo lo revisa y aprueba.</p>
+    </div>
+    <div class="lanes" aria-label="Recorrido de la rama">
+      <div class="lane"><b>Tu rama</b><div class="bar b0">feature/PROY-123-programax: desarrollo y push</div></div>
+      <div class="lane"><b>qa</b><div class="bar b1">PR 1 → pruebas en QA</div></div>
+      <div class="lane"><b>st</b><div class="bar b2">PR 2 → pruebas en ST</div></div>
+      <div class="lane"><b>master</b><div class="bar b3">PR 3 → producción</div></div>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="reveal">
+        <h3 style="margin-top:0">Cómo abrir un PR en GitHub</h3>
+        <ol class="steps">
+          <li><i>1</i><div><strong>Entra al repositorio en GitHub</strong><p>Desde el navegador, en la página del repo.</p></div></li>
+          <li><i>2</i><div><strong>Ve a la pestaña <b>Pull requests</b></strong><p>Y pulsa el botón verde <b>New pull request</b>.</p></div></li>
+          <li><i>3</i><div><strong>Elige las ramas</strong><p>En <b>base</b> la rama destino (<code>qa</code>, <code>st</code> o <code>master</code>) y en <b>compare</b> tu rama <code>feature/PROY-123-programax</code>.</p></div></li>
+          <li><i>4</i><div><strong>Título y descripción</strong><p>Pulsa <b>Create pull request</b>, pon un título con la clave del Jira (ej. <code>PROY-123: PROGRAMAX a QA</code>) y describe el cambio.</p></div></li>
+          <li><i>5</i><div><strong>Asigna revisores y crea el PR</strong><p>Agrega a los revisores del equipo en <b>Reviewers</b> y confirma con <b>Create pull request</b>.</p></div></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-top:0">El orden de los PRs</h3>
+        <ol class="steps">
+          <li><i>1</i><div><strong>PR de tu rama a <code>qa</code></strong><p>Al aprobarse y hacer merge, prueba en QA.</p></div></li>
+          <li><i>2</i><div><strong>PR de tu rama a <code>st</code></strong><p>Con QA aprobado, el mismo cambio va a ST.</p></div></li>
+          <li><i>3</i><div><strong>PR de tu rama a <code>master</code> (producción)</strong><p>Con ST aprobado, abre el PR a master.</p></div></li>
+          <li><i>4</i><div><strong>Espera a que se llene el Jira</strong><p>El PR a master queda abierto hasta que el ticket de Jira tenga todo lo que pide (evidencias de QA y ST, aprobaciones, fecha de pase). Solo entonces se aprueba y se hace merge.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="comandos">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Paso 7 · Chuleta</span>
+      <h2>Todos los comandos en orden</h2>
+      <p>Cambia <code>MI-ORG/MI-REPO</code>, <code>PROY-123</code> y <code>programax</code> por los de tu cambio.</p>
+    </div>
+    <div class="code reveal"><div class="t"><span>Flujo completo</span><button type="button">Copiar todo</button></div><pre><code><span class="c"># 0. Solo la primera vez</span>
+git config --global user.name "Tu Nombre"
+git config --global user.email "tu.correo@empresa.com"
+
+<span class="c"># 1. Clonar</span>
+git clone https://github.com/MI-ORG/MI-REPO.git
+cd MI-REPO
+
+<span class="c"># 2. Crear tu rama desde master actualizado</span>
+git switch master
+git pull origin master
+git switch -c feature/PROY-123-programax
+
+<span class="c"># 3. Hacer cambios: fuente, PROGRAMAX.PGM.yml (CEDA V PROG), JCL/PROCs (SPACE con &amp;E1, &amp;E2…)</span>
+git status
+git add .
+git commit -m "PROY-123: alta de PROGRAMAX en CICS"
+git push -u origin feature/PROY-123-programax
+
+<span class="c"># 4. En GitHub (navegador): Pull requests -> New pull request</span>
+<span class="c">#    base: qa     compare: tu rama  -> probar en QA</span>
+<span class="c">#    base: st     compare: tu rama  -> probar en ST</span>
+<span class="c">#    base: master compare: tu rama  -> esperar a que se llene el Jira</span>
+
+<span class="c"># Si hay correcciones: mismo ciclo en tu rama</span>
+git add .
+git commit -m "PROY-123: corrección"
+git push        <span class="c"># los PRs abiertos se actualizan solos</span></code></pre></div>
+
+    <h3 class="reveal">Comandos de apoyo</h3>
+    <div class="tbl reveal"><table class="stack">
+      <thead><tr><th>Comando</th><th>Para qué sirve</th></tr></thead>
+      <tbody>
+        <tr><td><code>git status</code></td><td>Ver en qué rama estás y qué archivos cambiaron</td></tr>
+        <tr><td><code>git branch</code></td><td>Listar tus ramas locales</td></tr>
+        <tr><td><code>git switch NOMBRE-RAMA</code></td><td>Cambiar de rama</td></tr>
+        <tr><td><code>git switch -c NOMBRE-RAMA</code></td><td>Crear una rama y cambiarte a ella</td></tr>
+        <tr><td><code>git pull</code></td><td>Traer lo último de GitHub a tu rama</td></tr>
+        <tr><td><code>git log --oneline -10</code></td><td>Ver los últimos 10 commits</td></tr>
+        <tr><td><code>git restore ARCHIVO</code></td><td>Descartar cambios no guardados de un archivo</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="author">
+      <div class="avatar" aria-hidden="true">OC</div>
+      <div><b>Oscar Cubillos</b><span>Desarrollador Fullstack</span></div>
+    </div>
+    <p>Los nombres <code>MI-ORG/MI-REPO</code>, <code>PROY-123</code>, <code>PROGRAMAX</code> y <code>MIGRUPO</code> son de ejemplo.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
