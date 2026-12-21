@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructivo GitHub Desktop</title>
+<meta name="claude:search" content="Segunda hoja del instructivo Host GitHub: el mismo flujo de trabajo hecho con GitHub Desktop en lugar de la terminal. Explica cómo iniciar sesión, clonar, crear y cambiar de rama, hacer commit, publicar la rama y abrir los pull requests a QA, ST y master desde la aplicación, con una tabla de equivalencias entre comandos Git y botones de GitHub Desktop.">
+<meta name="author" content="Oscar Cubillos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="pages" aria-label="Elige cómo trabajar">
+      <a href="index.html">Git en terminal</a>
+      <a href="desktop.html" class="on" aria-current="page">GitHub Desktop</a>
+    </div>
+    <h1>El mismo flujo, sin comandos: GitHub Desktop</h1>
+    <p class="lead">Si prefieres botones a la terminal, GitHub Desktop hace lo mismo: clonar, crear tu rama, commit y push. Los PRs a QA, ST y master se siguen abriendo en GitHub, igual que en la otra hoja.</p>
+
+    <div class="gd" aria-label="Barra superior de GitHub Desktop (ilustración)">
+      <div class="gd-bar">
+        <div class="gd-cell"><small>Current repository</small><b>MI-REPO</b></div>
+        <div class="gd-cell on"><small>Current branch</small><b>feature/PROY-123-programax</b></div>
+        <div class="gd-cell push"><small>Last fetched just now</small><b>Push origin ↑1</b></div>
+      </div>
+      <div class="gd-body">
+        <div class="gd-side">
+          <div class="gd-tabs"><span class="on">Changes 3</span><span>History</span></div>
+          <ul class="gd-files">
+            <li><i class="m"></i>cobol/PROGRAMAX.cbl</li>
+            <li><i class="a"></i>csd/PROGRAMAX.PGM.yml</li>
+            <li><i class="m"></i>proclib/PROGRAMX.prc</li>
+          </ul>
+          <div class="gd-commit">
+            <div class="gd-input">PROY-123: alta de PROGRAMAX en CICS</div>
+            <div class="gd-btn">Commit to feature/PROY-123-programax</div>
+          </div>
+        </div>
+        <div class="gd-diff">
+          <p><span class="add">+ program: PROGRAMAX</span></p>
+          <p><span class="add">+ group: MIGRUPO</span></p>
+          <p><span class="add">+ language: COBOL</span></p>
+          <p class="dim">SPACE=(CYL,(&amp;E1,&amp;E2),RLSE)</p>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Ilustración de la ventana de GitHub Desktop con un cambio de ejemplo.</p>
+  </div>
+</header>
+
+<nav aria-label="Secciones">
+  <div class="scroll">
+    <a href="#instalar">Antes</a>
+    <a href="#clonar">1. Clonar</a>
+    <a href="#rama">2. Rama</a>
+    <a href="#subir">3. Commit y push</a>
+    <a href="#pr">4. Pull requests</a>
+    <a href="#equivalencias">5. Equivalencias</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="band" id="instalar">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Antes de empezar (solo una vez)</span>
+      <h2>Instala y conecta tu cuenta</h2>
+      <p>GitHub Desktop es la aplicación oficial de GitHub para Windows y Mac. Trae Git incluido, así que no necesitas instalar nada más.</p>
+    </div>
+    <div class="reveal">
+      <ol class="steps">
+        <li><i>1</i><div><strong>Descarga e instala</strong><p>Desde <a href="https://desktop.github.com">desktop.github.com</a>.</p></div></li>
+        <li><i>2</i><div><strong>Inicia sesión</strong><p><b>File → Options → Accounts → Sign in</b>. Se abre el navegador para autorizar tu cuenta de GitHub.</p></div></li>
+        <li><i>3</i><div><strong>Revisa tu nombre y correo</strong><p>En <b>File → Options → Git</b>. Son los que aparecerán en tus commits.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="clonar">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Paso 1</span>
+      <h2>Clona el repositorio</h2>
+      <p>Igual que en terminal, se hace una sola vez por repositorio. Después solo actualizas con <b>Fetch origin</b> y <b>Pull origin</b>.</p>
+    </div>
+    <div class="reveal">
+      <ol class="steps">
+        <li><i>1</i><div><strong>File → Clone repository</strong><p>O <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd>.</p></div></li>
+        <li><i>2</i><div><strong>Elige el repo</strong><p>En la pestaña <b>GitHub.com</b> búscalo en la lista, o en la pestaña <b>URL</b> pega <code>https://github.com/MI-ORG/MI-REPO.git</code>.</p></div></li>
+        <li><i>3</i><div><strong>Elige la carpeta y pulsa Clone</strong><p>En <b>Local path</b> pon dónde quieres guardarlo, por ejemplo Documentos.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rama">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Paso 2</span>
+      <h2>Crea tu rama desde master</h2>
+      <p>Las mismas reglas que en terminal: nunca trabajes directo en <code>master</code>, <code>qa</code> ni <code>st</code>, y nombra la rama con la clave del Jira.</p>
+      <div class="note"><p>Formato sugerido: <code>feature/PROY-123-programax</code>.</p></div>
+    </div>
+    <div class="reveal">
+      <ol class="steps">
+        <li><i>1</i><div><strong>Actualiza master</strong><p>En <b>Current branch</b> elige <code>master</code>, pulsa <b>Fetch origin</b> y, si aparece, <b>Pull origin</b>.</p></div></li>
+        <li><i>2</i><div><strong>Branch → New branch</strong><p>O <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd>. Escribe el nombre de tu rama.</p></div></li>
+        <li><i>3</i><div><strong>Basada en master</strong><p>Si te pregunta en qué rama basarla, elige <code>master</code>. Pulsa <b>Create branch</b> y quedas dentro de ella.</p></div></li>
+        <li><i>4</i><div><strong>Para moverte entre ramas</strong><p>Abre <b>Current branch</b> y haz clic en la rama. Equivale a <code>git switch</code>.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="subir">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="kicker">Paso 3</span>
+      <h2>Haz commit y sube tu rama</h2>
+      <p>Edita tus archivos (fuentes, el <code>.PGM.yml</code>, JCL o PROCs) con tu editor de siempre. GitHub Desktop detecta los cambios solo.</p>
+      <div class="note warn"><p>Revisa la lista de <b>Changes</b> antes del commit: deja marcados solo los archivos de tu cambio.</p></div>
+    </div>
+    <div class="reveal">
+      <ol class="steps">
+        <li><i>1</i><div><strong>Pestaña Changes</strong><p>A la izquierda ves los archivos modificados; a la derecha, las líneas que cambiaron.</p></div></li>
+        <li><i>2</i><div><strong>Escribe el resumen</strong><p>Abajo, en <b>Summary</b>: <code>PROY-123: alta de PROGRAMAX en CICS</code>. La descripción es opcional.</p></div></li>
+        <li><i>3</i><div><strong>Commit to feature/PROY-123-programax</strong><p>El botón azul guarda el commit en tu rama.</p></div></li>
+        <li><i>4</i><div><strong>Publish branch</strong><p>La primera vez el botón de arriba dice <b>Publish branch</b>. Las siguientes, <b>Push origin</b>.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pr">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Paso 4 · Promoción</span>
+      <h2>Los PRs se abren en GitHub, en el mismo orden</h2>
+      <p>GitHub Desktop te lleva a la página de GitHub para crear el PR. Desde ahí es igual que en la otra hoja.</p>
+    </div>
+    <div class="lanes" aria-label="Recorrido de la rama">
+      <div class="lane"><b>Tu rama</b><div class="bar b0">feature/PROY-123-programax: commit y push</div></div>
+      <div class="lane"><b>qa</b><div class="bar b1">PR 1 → pruebas en QA</div></div>
+      <div class="lane"><b>st</b><div class="bar b2">PR 2 → pruebas en ST</div></div>
+      <div class="lane"><b>master</b><div class="bar b3">PR 3 → producción</div></div>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div class="reveal">
+        <h3 style="margin-top:0">Desde GitHub Desktop</h3>
+        <ol class="steps">
+          <li><i>1</i><div><strong>Branch → Create pull request</strong><p>O <kbd>Ctrl</kbd> + <kbd>R</kbd>. Se abre GitHub en el navegador con tu rama ya elegida.</p></div></li>
+          <li><i>2</i><div><strong>Cambia la base</strong><p>En <b>base</b> elige <code>qa</code>, <code>st</code> o <code>master</code> según el paso. En <b>compare</b> debe estar tu rama.</p></div></li>
+          <li><i>3</i><div><strong>Título, revisores y crear</strong><p>Título con la clave del Jira, revisores del equipo y <b>Create pull request</b>.</p></div></li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-top:0">El orden de los PRs</h3>
+        <ol class="steps">
+          <li><i>1</i><div><strong>PR de tu rama a <code>qa</code></strong><p>Al aprobarse y hacer merge, prueba en QA.</p></div></li>
+          <li><i>2</i><div><strong>PR de tu rama a <code>st</code></strong><p>Con QA aprobado, el mismo cambio va a ST.</p></div></li>
+          <li><i>3</i><div><strong>PR de tu rama a <code>master</code> (producción)</strong><p>Con ST aprobado, abre el PR a master.</p></div></li>
+          <li><i>4</i><div><strong>Espera a que se llene el Jira</strong><p>El PR a master se aprueba solo cuando el ticket de Jira está completo.</p></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="note reveal"><p>Las reglas de negocio no cambian: el archivo <code>PROGRAMAX.PGM.yml</code> con los datos de <code>CEDA V PROG</code> y el <code>SPACE</code> con <code>&amp;E1</code>, <code>&amp;E2</code>… están en la <a href="index.html#cics">hoja de Git en terminal</a>.</p></div>
+  </div>
+</section>
+
+<section class="band alt" id="equivalencias">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Paso 5 · Chuleta</span>
+      <h2>Cada comando tiene su botón</h2>
+      <p>Para pasar de una forma a otra sin perderte.</p>
+    </div>
+    <div class="tbl reveal"><table class="stack">
+      <thead><tr><th>Git en terminal</th><th>GitHub Desktop</th></tr></thead>
+      <tbody>
+        <tr><td><code>git clone URL</code></td><td>File → Clone repository</td></tr>
+        <tr><td><code>git switch master</code></td><td>Current branch → master</td></tr>
+        <tr><td><code>git pull</code></td><td>Fetch origin → Pull origin</td></tr>
+        <tr><td><code>git switch -c NOMBRE-RAMA</code></td><td>Branch → New branch</td></tr>
+        <tr><td><code>git status</code> · <code>git diff</code></td><td>Pestaña Changes</td></tr>
+        <tr><td><code>git add</code> + <code>git commit -m</code></td><td>Marcar archivos + Summary + Commit to …</td></tr>
+        <tr><td><code>git push -u origin NOMBRE-RAMA</code></td><td>Publish branch</td></tr>
+        <tr><td><code>git push</code></td><td>Push origin</td></tr>
+        <tr><td><code>git log --oneline</code></td><td>Pestaña History</td></tr>
+        <tr><td><code>git restore ARCHIVO</code></td><td>Clic derecho en el archivo → Discard changes</td></tr>
+        <tr><td>Abrir PR en GitHub</td><td>Branch → Create pull request</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="author">
+      <div class="avatar" aria-hidden="true">OC</div>
+      <div><b>Oscar Cubillos</b><span>Desarrollador Fullstack</span></div>
+    </div>
+    <p>Los nombres <code>MI-ORG/MI-REPO</code>, <code>PROY-123</code> y <code>PROGRAMAX</code> son de ejemplo.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

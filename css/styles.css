@@ -148,6 +148,65 @@ pre code { background: none; border: 0; padding: 0; color: var(--codeink); overf
 }
 @media (max-width: 560px) { .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* ---------- selector de hojas (terminal / Desktop) ---------- */
+.pages {
+  display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 26px;
+  background: #ffffff12; border: 1px solid #ffffff26; border-radius: 999px;
+}
+.pages a {
+  color: #bff3d7; text-decoration: none; font-size: 14.5px; font-weight: 500;
+  padding: 0 16px; min-height: 40px; display: inline-flex; align-items: center;
+  border-radius: 999px; transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.pages a:hover { background: #ffffff1a; color: #fff; }
+.pages a.on { background: #fff; color: var(--forest); }
+.hero .tag { display: flex; width: fit-content; }
+
+/* ---------- ventana ilustrada de GitHub Desktop ---------- */
+.gd {
+  margin-top: 40px; border-radius: 14px; overflow: hidden;
+  background: #ffffff; color: #1f2328; border: 1px solid #ffffff22;
+  box-shadow: 0 40px 80px -40px #000;
+  font: 13.5px/1.4 Inter, system-ui, sans-serif;
+  animation: rise 0.8s var(--ease) 0.2s both;
+}
+.gd-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); background: #24292f; color: #fff; }
+.gd-cell { padding: 10px 16px; border-right: 1px solid #ffffff1a; overflow: hidden; }
+.gd-cell small { display: block; color: #9aa4ae; font-size: 12px; }
+.gd-cell b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gd-cell.on { background: #2f363d; }
+.gd-cell.push b { color: var(--green-2); }
+.gd-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-height: 220px; }
+.gd-side { border-right: 1px solid #d0d7de; display: flex; flex-direction: column; }
+.gd-tabs { display: flex; border-bottom: 1px solid #d0d7de; }
+.gd-tabs span { flex: 1; text-align: center; padding: 8px; color: #57606a; }
+.gd-tabs span.on { color: #1f2328; font-weight: 600; box-shadow: inset 0 -2px #0969da; }
+.gd-files { list-style: none; margin: 0; padding: 4px 0; flex: 1; }
+.gd-files li { padding: 6px 14px; display: flex; align-items: center; gap: 8px; overflow-wrap: anywhere; }
+.gd-files li:first-child { background: #ddf4ff; }
+.gd-files i { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.gd-files i.m { background: #d4a72c; }
+.gd-files i.a { background: #1a7f37; }
+.gd-commit { padding: 10px; border-top: 1px solid #d0d7de; display: grid; gap: 8px; background: #f6f8fa; }
+.gd-input { background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px 8px; overflow-wrap: anywhere; }
+.gd-btn { background: #0969da; color: #fff; border-radius: 6px; padding: 7px 8px; text-align: center; font-weight: 600; overflow-wrap: anywhere; }
+.gd-diff { padding: 12px 0; font: 13px/1.6 "JetBrains Mono", ui-monospace, monospace; overflow-x: auto; }
+.gd-diff p { margin: 0; padding: 0 14px; max-width: none; white-space: nowrap; }
+.gd-diff .add { display: block; background: #dafbe1; margin: 0 -14px; padding: 0 14px; }
+.gd-diff .dim { color: #57606a; }
+.cap { font-size: 13px; color: #9fd9bb; margin-top: 10px; }
+kbd {
+  font: 500 13px "JetBrains Mono", ui-monospace, monospace;
+  background: var(--card); border: 1px solid var(--line); border-bottom-width: 2px;
+  border-radius: 6px; padding: 1px 6px;
+}
+@media (max-width: 700px) {
+  .gd-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .gd-bar .gd-cell:first-child { display: none; }
+  .gd-body { grid-template-columns: minmax(0, 1fr); }
+  .gd-diff { display: none; }
+}
+
 /* ---------- navegación ---------- */
 nav {
   position: sticky; top: 0; z-index: 10;

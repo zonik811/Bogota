@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instructivo Host GitHub</title>
-<meta name="claude:search" content="Instructivo paso a paso para pasar del flujo de trabajo en host (mainframe) a GitHub. Explica cómo clonar un repositorio, crear una rama, subir cambios y abrir pull requests hacia QA, ST y master (producción). Incluye la definición CICS en un archivo .PGM.yml a partir de CEDA V PROG, la revisión de cilindros y tracks en PROCLIBs y JCL, y una chuleta de comandos Git con botón de copiar. Página verde bosque con tarjetas animadas y firma del autor en el pie.">
+<meta name="claude:search" content="Instructivo paso a paso para pasar del flujo de trabajo en host (mainframe) a GitHub. Explica cómo clonar un repositorio, crear una rama, subir cambios y abrir pull requests hacia QA, ST y master (producción). Incluye la definición CICS en un archivo .PGM.yml a partir de CEDA V PROG, la revisión de cilindros y tracks en PROCLIBs y JCL, y una chuleta de comandos Git con botón de copiar. Enlaza a una segunda hoja con el mismo flujo en GitHub Desktop. Página verde bosque con tarjetas animadas y firma del autor en el pie.">
 <meta name="author" content="Oscar Cubillos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,10 @@
 
 <header class="band hero">
   <div class="wrap">
+    <div class="pages" aria-label="Elige cómo trabajar">
+      <a href="index.html" class="on" aria-current="page">Git en terminal</a>
+      <a href="desktop.html">GitHub Desktop</a>
+    </div>
     <span class="tag">Nuevo flujo de trabajo · Host + GitHub</span>
     <h1>Del host a GitHub: así se sube un cambio a producción</h1>
     <p class="lead">Todo cambio sale de tu propia rama y pasa por tres pull requests: QA, ST y master. Master es producción, y el PR a master no se aprueba hasta que el Jira del cambio está completo.</p>
