@@ -74,6 +74,16 @@
       <span class="kicker">Antes de empezar (solo una vez)</span>
       <h2>Instala y conecta tu cuenta</h2>
       <p>GitHub Desktop es la aplicación oficial de GitHub para Windows y Mac. Trae Git incluido, así que no necesitas instalar nada más.</p>
+      <div class="shot" aria-label="Ilustración: ventana Options, pestaña Accounts">
+        <div class="shot-top">File → Options</div>
+        <h4>Options</h4>
+        <div class="tabs"><span class="on">Accounts</span><span>Integrations</span><span>Git</span><span>Appearance</span></div>
+        <div class="pad">
+          <label>GitHub.com</label>
+          <div class="field"><span class="hint" style="flex:1">Sign in to your GitHub.com account to access your repositories.</span><span class="btn pri mark">Sign in</span></div>
+        </div>
+      </div>
+      <p class="shot-cap">Ilustración: pulsa <b>Sign in</b> y autoriza en el navegador.</p>
     </div>
     <div class="reveal">
       <ol class="steps">
@@ -91,6 +101,19 @@
       <span class="kicker">Paso 1</span>
       <h2>Clona el repositorio</h2>
       <p>Igual que en terminal, se hace una sola vez por repositorio. Después solo actualizas con <b>Fetch origin</b> y <b>Pull origin</b>.</p>
+      <div class="shot" aria-label="Ilustración: diálogo Clone a repository">
+        <div class="shot-top">File → Clone repository</div>
+        <h4>Clone a repository</h4>
+        <div class="tabs"><span>GitHub.com</span><span>GitHub Enterprise</span><span class="on">URL</span></div>
+        <div class="pad">
+          <label>Repository URL or GitHub username and repository</label>
+          <div class="field"><span class="in focus mark">https://github.com/MI-ORG/MI-REPO.git</span></div>
+          <label>Local path</label>
+          <div class="field"><span class="in">C:\Users\tu-usuario\Documents\MI-REPO</span><span class="btn">Choose…</span></div>
+        </div>
+        <div class="foot"><span class="btn">Cancel</span><span class="btn pri">Clone</span></div>
+      </div>
+      <p class="shot-cap">Ilustración: pestaña <b>URL</b>, pegas la dirección del repo y pulsas <b>Clone</b>.</p>
     </div>
     <div class="reveal">
       <ol class="steps">
@@ -109,6 +132,19 @@
       <h2>Crea tu rama desde master</h2>
       <p>Las mismas reglas que en terminal: nunca trabajes directo en <code>master</code>, <code>qa</code> ni <code>st</code>, y nombra la rama con la clave del Jira.</p>
       <div class="note"><p>Formato sugerido: <code>feature/PROY-123-programax</code>.</p></div>
+      <div class="shot" aria-label="Ilustración: diálogo Create a branch">
+        <div class="shot-top">Branch → New branch</div>
+        <h4>Create a branch</h4>
+        <div class="pad">
+          <label>Name</label>
+          <div class="field"><span class="in focus">feature/PROY-123-programax</span></div>
+          <label>Create branch based on…</label>
+          <span class="radio on mark">master <span class="hint">(default branch)</span></span>
+          <span class="radio">qa</span>
+        </div>
+        <div class="foot"><span class="btn">Cancel</span><span class="btn pri">Create branch</span></div>
+      </div>
+      <p class="shot-cap">Ilustración: nombre con la clave del Jira y basada en <b>master</b>.</p>
     </div>
     <div class="reveal">
       <ol class="steps">
@@ -128,6 +164,17 @@
       <h2>Haz commit y sube tu rama</h2>
       <p>Edita tus archivos (fuentes, el <code>.PGM.yml</code>, JCL o PROCs) con tu editor de siempre. GitHub Desktop detecta los cambios solo.</p>
       <div class="note warn"><p>Revisa la lista de <b>Changes</b> antes del commit: deja marcados solo los archivos de tu cambio.</p></div>
+      <div class="gd" style="margin-top:22px;animation:none" aria-label="Ilustración: barra superior con el botón Publish branch">
+        <div class="gd-bar" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+          <div class="gd-cell"><small>Current branch</small><b>feature/PROY-123-programax</b></div>
+          <div class="gd-cell push on mark-dark"><small>Publish this branch</small><b>Publish branch ↑</b></div>
+        </div>
+        <div class="pad" style="padding:16px;display:grid;gap:6px">
+          <b>No local changes</b>
+          <span style="color:#57606a">Your commit is ready. Publish your branch to GitHub to share it.</span>
+        </div>
+      </div>
+      <p class="shot-cap">Ilustración: después del commit, arriba a la derecha aparece <b>Publish branch</b>.</p>
     </div>
     <div class="reveal">
       <ol class="steps">
@@ -161,6 +208,29 @@
           <li><i>2</i><div><strong>Cambia la base</strong><p>En <b>base</b> elige <code>qa</code>, <code>st</code> o <code>master</code> según el paso. En <b>compare</b> debe estar tu rama.</p></div></li>
           <li><i>3</i><div><strong>Título, revisores y crear</strong><p>Título con la clave del Jira, revisores del equipo y <b>Create pull request</b>.</p></div></li>
         </ol>
+        <div class="shot" aria-label="Ilustración: menú Branch con Create pull request">
+          <div class="shot-top">GitHub Desktop</div>
+          <div class="menu-bar"><span>File</span><span>Edit</span><span>View</span><span>Repository</span><span class="on">Branch</span><span>Help</span></div>
+          <div class="menu" style="margin-top:6px">
+            <div>New branch… <small>Ctrl+Shift+N</small></div>
+            <div>Rename…</div>
+            <hr>
+            <div>Update from master</div>
+            <div>Compare to branch</div>
+            <hr>
+            <div class="on">Create pull request <small>Ctrl+R</small></div>
+          </div>
+        </div>
+        <div class="shot" aria-label="Ilustración: página Comparing changes de GitHub">
+          <div class="shot-top">github.com · Comparing changes</div>
+          <h4>Comparing changes</h4>
+          <div class="pad">
+            <div class="cmp"><span class="btn mark">base: <b>qa</b> ▾</span><span>←</span><span class="btn">compare: <b>feature/PROY-123-programax</b> ▾</span></div>
+            <span class="ok-line">✓ Able to merge.</span>
+          </div>
+          <div class="foot"><span class="btn gh">Create pull request</span></div>
+        </div>
+        <p class="shot-cap">Ilustración: en GitHub cambia <b>base</b> a qa, st o master según el paso.</p>
       </div>
       <div class="reveal">
         <h3 style="margin-top:0">El orden de los PRs</h3>
